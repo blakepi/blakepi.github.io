@@ -61,14 +61,24 @@ const writing = [
 				<a class="button secondary" href={siteConfig.medium}>writing ↗</a>
 			</div>
 		</div>
-		<aside class="hero-note" aria-label="Current profile">
-			<p class="panel-title"><span aria-hidden="true">●</span> current</p>
-			<dl>
-				<div><dt>training</dt><dd>medicine</dd></div>
-				<div><dt>research</dt><dd>neuroscience + clinical data</dd></div>
-				<div><dt>methods</dt><dd>modeling · inference · HPC</dd></div>
-			</dl>
-		</aside>
+		<div class="hero-side">
+			<img
+				class="profile-photo"
+				src={withBase('profile.jpg')}
+				alt="Portrait of G. Blake Pierpoint"
+				width="560"
+				height="560"
+				fetchpriority="high"
+			/>
+			<aside class="hero-note" aria-label="Current profile">
+				<p class="panel-title"><span aria-hidden="true">●</span> current</p>
+				<dl>
+					<div><dt>training</dt><dd>medicine</dd></div>
+					<div><dt>research</dt><dd>neuroscience + clinical data</dd></div>
+					<div><dt>methods</dt><dd>modeling · inference · HPC</dd></div>
+				</dl>
+			</aside>
+		</div>
 	</section>
 
 	<section class="section shell" aria-labelledby="work-heading">
@@ -113,6 +123,8 @@ const writing = [
 	.hero { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 2rem; align-items: start; padding-block: 3rem; border-bottom: 1px solid var(--border); }
 	.hero h1 { margin-bottom: 0.35rem; }
 	.role { margin-bottom: 1rem; color: var(--text); font-family: var(--mono); font-size: 0.8rem; }
+	.hero-side { display: grid; gap: 0.75rem; }
+	.profile-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
 	.hero-note { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
 	.panel-title { margin: 0; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border); color: var(--text-strong); font-family: var(--mono); font-size: 0.75rem; font-weight: 600; }
 	.panel-title span { margin-right: 0.35rem; color: var(--green); }
@@ -122,5 +134,5 @@ const writing = [
 	.hero-note dt, .hero-note dd { margin: 0; font-family: var(--mono); font-size: 0.72rem; }
 	.hero-note dt { color: var(--muted); }
 	.hero-note dd { color: var(--text); }
-	@media (max-width: 48rem) { .hero { grid-template-columns: 1fr; } }
+	@media (max-width: 48rem) { .hero { grid-template-columns: 1fr; } .hero-side { max-width: 22rem; } }
 </style>
