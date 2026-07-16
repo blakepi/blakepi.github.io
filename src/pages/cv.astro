@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { withBase } from '../config';
+---
+
+<BaseLayout title="CV" description="Curriculum vitae, experience, education, awards, and service.">
+	<PageIntro
+		eyebrow="Curriculum vitae"
+		title="Experience at a glance."
+		description="A concise web CV with placeholder entries. Add a PDF to the public folder when you are ready to offer a downloadable version."
+	/>
+
+	<section class="section shell cv-layout">
+		<aside>
+			<a class="button secondary" href={withBase('cv-placeholder.txt')} download>Download sample CV</a>
+			<p class="muted cv-note">Replace <code>public/cv-placeholder.txt</code> with <code>public/cv.pdf</code>, then update this link.</p>
+		</aside>
+		<div>
+			<section class="cv-section"><p class="eyebrow">Appointments</p><ol class="list-stack"><li><span class="number">2024—</span><div><h3>Researcher / Faculty Role</h3><p>Institution or organization · Department</p><p class="muted">A one-sentence description of your role and focus.</p></div></li><li><span class="number">2021—24</span><div><h3>Previous Position</h3><p>Institution or organization</p></div></li></ol></section>
+			<section class="cv-section"><p class="eyebrow">Education</p><ol class="list-stack"><li><span class="number">2021</span><div><h3>PhD, Your Field</h3><p>University Name · Dissertation title or area</p></div></li><li><span class="number">2015</span><div><h3>BS / BA, Your Field</h3><p>University Name</p></div></li></ol></section>
+			<section class="cv-section"><p class="eyebrow">Service & recognition</p><ol class="list-stack"><li><span class="number">2026</span><div><h3>Selected Award or Fellowship</h3><p>Granting organization</p></div></li><li><span class="number">Ongoing</span><div><h3>Editorial, Community, or Professional Service</h3><p>Brief description of the contribution.</p></div></li></ol></section>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.cv-layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: clamp(2rem, 8vw, 7rem); }
+	.cv-layout aside { align-self: start; position: sticky; top: 7rem; }
+	.cv-note { margin-top: 1rem; font-size: 0.82rem; }
+	.cv-section + .cv-section { margin-top: 4rem; }
+	@media (max-width: 44rem) { .cv-layout { grid-template-columns: 1fr; } .cv-layout aside { position: static; } }
+</style>

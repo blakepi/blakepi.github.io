@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+const publications = [
+	{
+		year: '2026',
+		type: 'Journal article',
+		title: 'Transparent models for complex biological signals',
+		authors: 'Your Name, Collaborator A, Collaborator B',
+		venue: 'Journal of Open Research · Placeholder citation',
+	},
+	{
+		year: '2025',
+		type: 'Preprint',
+		title: 'A reproducible atlas for heterogeneous clinical data',
+		authors: 'Your Name, Collaborator C',
+		venue: 'Research Archive · Placeholder DOI',
+	},
+	{
+		year: '2024',
+		type: 'Conference paper',
+		title: 'Human-readable uncertainty in scientific software',
+		authors: 'Your Name et al.',
+		venue: 'Open Science Conference · Placeholder proceedings',
+	},
+];
+---
+
+<BaseLayout title="Research & Publications" description="Research themes, selected publications, and current questions.">
+	<PageIntro
+		eyebrow="Research & publications"
+		title="Evidence that can travel."
+		description="I work on transparent, reproducible approaches to complex data—especially where the path from observation to decision needs to be clear."
+	/>
+
+	<section class="section shell" aria-labelledby="themes-heading">
+		<div class="section-heading">
+			<div><p class="eyebrow">Research themes</p><h2 id="themes-heading">Current questions.</h2></div>
+			<p class="lede">Replace these examples with your own fields, lab themes, active grants, or collaboration interests.</p>
+		</div>
+		<div class="card-grid">
+			<article class="card"><p class="number">01</p><h3>Reproducible inference</h3><p>How can analytical decisions remain inspectable from raw evidence through final claim?</p></article>
+			<article class="card"><p class="number">02</p><h3>Interpretable systems</h3><p>What makes a model useful to domain experts—not merely accurate on a benchmark?</p></article>
+			<article class="card"><p class="number">03</p><h3>Open research tools</h3><p>How can software reduce friction without concealing important methodological choices?</p></article>
+		</div>
+	</section>
+
+	<section class="section shell" aria-labelledby="publications-heading">
+		<div class="section-heading">
+			<div><p class="eyebrow">Selected publications</p><h2 id="publications-heading">Recent writing.</h2></div>
+			<p class="lede">Sample citations are shown below. Link titles to DOI, PubMed, arXiv, or an accessible manuscript.</p>
+		</div>
+		<ol class="list-stack publication-list">
+			{publications.map((publication) => (
+				<li>
+					<div><span class="number">{publication.year}</span><p class="meta">{publication.type}</p></div>
+					<div>
+						<h3><a href="#">{publication.title}</a></h3>
+						<p>{publication.authors}</p>
+						<p class="muted">{publication.venue}</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</section>
+</BaseLayout>

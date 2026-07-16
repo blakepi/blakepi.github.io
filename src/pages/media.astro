@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+const videos = [
+	{ title: 'Why reproducibility is a design problem', format: 'Talk · 18 min', description: 'A practical introduction to building research workflows people can actually inspect.' },
+	{ title: 'From notebook to open tool', format: 'Tutorial · 12 min', description: 'Turning an exploratory analysis into a small, documented, reusable project.' },
+	{ title: 'Teaching uncertainty without losing the room', format: 'Conversation · 28 min', description: 'Ways to make statistical uncertainty tangible, useful, and honest.' },
+];
+---
+
+<BaseLayout title="YouTube & Media" description="Videos, talks, podcasts, and other media appearances.">
+	<PageIntro
+		eyebrow="YouTube & media"
+		title="Ideas, out loud."
+		description="Talks, tutorials, conversations, and visual explanations for people who prefer to watch or listen."
+	/>
+
+	<section class="section shell" aria-labelledby="videos-heading">
+		<div class="section-heading">
+			<div><p class="eyebrow">Featured videos</p><h2 id="videos-heading">Watch & listen.</h2></div>
+			<p class="lede">Replace these sample cards with YouTube thumbnails, accessible embeds, podcast links, or recorded talks.</p>
+		</div>
+		<div class="card-grid">
+			{videos.map((video, index) => (
+				<article class="card media-card">
+					<div class="video-placeholder" aria-hidden="true"><span>0{index + 1}</span><span class="play">Play</span></div>
+					<p class="meta">{video.format}</p>
+					<h3>{video.title}</h3>
+					<p>{video.description}</p>
+					<a class="card-link" href="#">Watch video →</a>
+				</article>
+			))}
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.media-card { padding: 0; overflow: hidden; }
+	.media-card > :not(.video-placeholder) { margin-right: 1.5rem; margin-left: 1.5rem; }
+	.media-card .card-link { margin-bottom: 1.5rem; }
+	.video-placeholder { display: flex; min-height: 12rem; align-items: flex-end; justify-content: space-between; margin-bottom: 1.5rem; padding: 1.25rem; background: linear-gradient(145deg, var(--ink), #1d5b60); color: white; font-family: var(--serif); font-size: 2rem; }
+	.play { padding: 0.4rem 0.7rem; border: 1px solid rgb(255 255 255 / 55%); border-radius: 99rem; font-family: var(--sans); font-size: 0.72rem; font-weight: 750; text-transform: uppercase; }
+</style>

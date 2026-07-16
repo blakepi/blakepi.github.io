@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout title="About" description="Background, values, and the questions that guide my work.">
+	<PageIntro
+		eyebrow="About"
+		title="I follow questions across boundaries."
+		description="My work lives where research, computation, and communication overlap. I care about making difficult ideas legible—and useful—to more people."
+	/>
+
+	<section class="section shell two-column">
+		<div>
+			<p class="eyebrow">A short introduction</p>
+			<h2>Rigorous by habit, curious by nature.</h2>
+		</div>
+		<div class="prose">
+			<p>
+				I’m a researcher, software builder, and educator interested in how evidence becomes understanding.
+				My projects often begin with a messy dataset or an unresolved question and grow into a reproducible
+				analysis, an open tool, or a lesson someone else can build on.
+			</p>
+			<p>
+				I value transparent methods, humane technology, careful writing, and collaborations where different
+				kinds of expertise are genuinely welcome. This page contains placeholder copy—replace it with the
+				story, affiliations, and details that make the site yours.
+			</p>
+			<blockquote>Make the work clear enough to inspect, useful enough to share, and open enough to improve.</blockquote>
+		</div>
+	</section>
+
+	<section class="section shell" aria-labelledby="principles-heading">
+		<div class="section-heading">
+			<div>
+				<p class="eyebrow">Working principles</p>
+				<h2 id="principles-heading">How I approach the work.</h2>
+			</div>
+			<p class="lede">A few values that hold across research, software, classrooms, and collaborations.</p>
+		</div>
+		<div class="card-grid">
+			<article class="card"><p class="number">01</p><h3>Show the reasoning</h3><p>Methods, assumptions, and uncertainty should be visible—not hidden behind a polished result.</p></article>
+			<article class="card"><p class="number">02</p><h3>Build for the next person</h3><p>Good documentation and thoughtful defaults turn individual work into shared infrastructure.</p></article>
+			<article class="card"><p class="number">03</p><h3>Keep learning public</h3><p>Teaching and writing sharpen the work while creating more ways for others to participate.</p></article>
+		</div>
+	</section>
+</BaseLayout>

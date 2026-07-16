@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { siteConfig } from '../config';
+---
+
+<BaseLayout title="Contact" description="Ways to get in touch about research, software, teaching, and collaboration.">
+	<PageIntro
+		eyebrow="Contact"
+		title="Let’s compare notes."
+		description="The best conversations begin with a clear question, a useful problem, or a genuinely interesting possibility."
+	/>
+
+	<section class="section shell two-column">
+		<div>
+			<p class="eyebrow">Get in touch</p>
+			<h2>What are you working on?</h2>
+		</div>
+		<div class="prose">
+			<p>I welcome messages about research collaborations, open-source projects, teaching, workshops, and thoughtful media invitations.</p>
+			<p><strong>Email</strong><br /><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
+			<p><strong>Elsewhere</strong><br /><a href={siteConfig.github}>GitHub</a> · <a href={siteConfig.linkedin}>LinkedIn</a> · <a href={siteConfig.youtube}>YouTube</a></p>
+			<p><strong>Location</strong><br />{siteConfig.location}</p>
+			<p class="muted">This site does not use a contact form, so there is no backend or personal data collection to maintain.</p>
+		</div>
+	</section>
+</BaseLayout>

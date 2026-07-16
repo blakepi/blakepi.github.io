@@ -1,0 +1,132 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, withBase } from '../config';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+	.sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf())
+	.slice(0, 3);
+const projects = (await getCollection('projects', ({ data }) => data.featured)).slice(0, 3);
+---
+
+<BaseLayout>
+	<section class="hero shell">
+		<div class="hero-copy">
+			<p class="eyebrow">Researcher · Educator · Builder</p>
+			<h1>Curious work, made useful.</h1>
+			<p class="lede">
+				I study complex systems, build open tools, and teach what I learn along the way.
+				This is where the threads come together.
+			</p>
+			<div class="button-row">
+				<a class="button" href={withBase('research/')}>Explore my work</a>
+				<a class="button secondary" href={withBase('contact/')}>Start a conversation</a>
+			</div>
+		</div>
+		<aside class="hero-note" aria-label="Current focus">
+			<p class="hero-note-label">Currently</p>
+			<p>Investigating transparent, reproducible ways to turn complex data into clear decisions.</p>
+			<a href={withBase('about/')}>More about my approach →</a>
+		</aside>
+	</section>
+
+	<section class="section shell" aria-labelledby="work-heading">
+		<div class="section-heading">
+			<div>
+				<p class="eyebrow">Selected work</p>
+				<h2 id="work-heading">Built to be understood.</h2>
+			</div>
+			<p class="lede">A sample of open projects connecting careful research with practical software.</p>
+		</div>
+		<div class="card-grid">
+			{projects.map((project) => (
+				<article class="card">
+					<ul class="meta"><li>{project.data.status}</li></ul>
+					<h3>{project.data.title}</h3>
+					<p>{project.data.description}</p>
+					<ul class="tag-list" aria-label="Technologies">
+						{project.data.technologies.map((technology) => <li>{technology}</li>)}
+					</ul>
+					<a class="card-link" href={withBase(`software/${project.id}/`)}>View project →</a>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="section shell" aria-labelledby="ideas-heading">
+		<div class="section-heading">
+			<div>
+				<p class="eyebrow">From the notebook</p>
+				<h2 id="ideas-heading">Ideas in progress.</h2>
+			</div>
+			<a href={withBase('blog/')}>Read every note →</a>
+		</div>
+		<ol class="list-stack">
+			{posts.map((post, index) => (
+				<li>
+					<span class="number">0{index + 1}</span>
+					<div>
+						<p class="meta">
+							<time datetime={post.data.published.toISOString()}>
+								{post.data.published.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+							</time>
+						</p>
+						<h3><a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a></h3>
+						<p class="muted">{post.data.description}</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</section>
+
+	<section class="section shell">
+		<div class="callout">
+			<p class="eyebrow">Open door</p>
+			<h2>Have a difficult question or a promising idea?</h2>
+			<p>I’m always interested in thoughtful collaborations across research, technology, and education.</p>
+			<a class="button" href={`mailto:${siteConfig.email}`}>Email me</a>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		display: grid;
+		min-height: min(51rem, calc(100vh - 4.7rem));
+		grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 0.5fr);
+		gap: clamp(2rem, 8vw, 8rem);
+		align-items: end;
+		padding-block: clamp(5rem, 12vw, 9rem) clamp(4rem, 8vw, 7rem);
+	}
+
+	.hero h1 {
+		margin-bottom: 1.75rem;
+	}
+
+	.hero-note {
+		padding: 1.5rem 0 0 1.5rem;
+		border-top: 1px solid var(--line);
+		border-left: 1px solid var(--line);
+	}
+
+	.hero-note-label {
+		margin-bottom: 0.75rem;
+		color: var(--accent);
+		font-size: 0.75rem;
+		font-weight: 800;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.hero-note a {
+		font-size: 0.85rem;
+		font-weight: 750;
+	}
+
+	@media (max-width: 44rem) {
+		.hero {
+			min-height: auto;
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
