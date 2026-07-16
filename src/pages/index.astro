@@ -4,23 +4,23 @@ import { siteConfig, withBase } from '../config';
 
 const projects = [
 	{
-		status: 'public research release',
+		status: 'public repository',
 		title: 'Suppression-aware epilepsy mortality atlas',
-		description: 'A constrained Bayesian analysis of county-level epilepsy and status epilepticus mortality in the United States.',
+		description: 'Bayesian analysis of county-level epilepsy and status epilepticus mortality in the United States.',
 		url: 'https://github.com/blakepi/epilepsy-status-mortality-suppression-atlas-2019-2024',
 		technologies: ['Python', 'Bayesian inference', 'HPC'],
 	},
 	{
-		status: 'submission release',
+		status: 'manuscript repository',
 		title: 'SPINE divider residuals',
-		description: 'Compartmental modeling of when a load-normalized spine-neck divider does—and does not—predict synaptic transfer.',
+		description: 'Compartmental modeling of spine-neck resistance, dendritic load, and synaptic transfer.',
 		url: 'https://github.com/blakepi/spine-divider-residuals',
 		technologies: ['Python', 'Computational neuroscience', 'Biophysics'],
 	},
 	{
-		status: 'reviewer-facing release',
+		status: 'analysis repository',
 		title: 'Leakage-safe TBI EEG reanalysis',
-		description: 'A locked, reproducible OpenNeuro analysis testing candidate EEG biomarkers after mild traumatic brain injury.',
+		description: 'OpenNeuro reanalysis of candidate EEG biomarkers after mild traumatic brain injury.',
 		url: 'https://github.com/blakepi/openneuro-tbi-eeg-biomarker-reanalysis',
 		technologies: ['EEG', 'OpenNeuro', 'Reproducibility'],
 	},
@@ -30,19 +30,19 @@ const writing = [
 	{
 		date: '2024-10-28',
 		title: 'On Purpose and the Ephemeral',
-		description: 'How finitude, artificial intelligence, and an indifferent universe reshape the meaning of purpose.',
+		description: 'An essay on mortality, artificial intelligence, and purpose.',
 		url: 'https://medium.com/illumination/embracing-the-ephemeral-80b2f7014c6d',
 	},
 	{
 		date: '2023-09-01',
 		title: 'Proton Decay and the Pursuit of Grand Unification',
-		description: 'Why a vanishingly rare decay could transform our understanding of matter and fundamental forces.',
+		description: 'An overview of proton decay and grand unified theories.',
 		url: 'https://medium.com/@blakepi/proton-decay-and-the-pursuit-of-grand-unification-e75a8e51916',
 	},
 	{
 		date: '2022-10-24',
 		title: 'The Growing Rift in Our Expanding Universe',
-		description: 'Dark energy, the Hubble tension, and the unresolved expansion history of the universe.',
+		description: 'An overview of dark energy and the Hubble tension.',
 		url: 'https://medium.com/@blakepi/the-dark-energy-divide-in-our-expanding-universe-3b1d0ba4ac8',
 	},
 ];
@@ -54,36 +54,26 @@ const writing = [
 			<p class="eyebrow">profile.md</p>
 			<h1>G. Blake Pierpoint</h1>
 			<p class="role">Medical student · Computational researcher · Physicist</p>
-			<p class="lede">I work across computational neuroscience, clinical research, scientific software, and physics—using quantitative models to ask where an explanation holds, where it fails, and what the evidence actually supports.</p>
+			<p class="lede">I am a medical student with a background in physics and engineering. My work includes computational neuroscience, clinical research, EEG analysis, Bayesian modeling, and scientific software.</p>
 			<div class="button-row">
 				<a class="button" href={withBase('research/')}>research</a>
 				<a class="button secondary" href={withBase('software/')}>projects</a>
 				<a class="button secondary" href={siteConfig.medium}>writing ↗</a>
 			</div>
 		</div>
-		<div class="hero-side">
-			<img
-				class="profile-photo"
-				src={withBase('profile.jpg')}
-				alt="Portrait of G. Blake Pierpoint"
-				width="560"
-				height="560"
-				fetchpriority="high"
-			/>
-			<aside class="hero-note" aria-label="Current profile">
-				<p class="panel-title"><span aria-hidden="true">●</span> current</p>
-				<dl>
-					<div><dt>training</dt><dd>medicine</dd></div>
-					<div><dt>research</dt><dd>neuroscience + clinical data</dd></div>
-					<div><dt>methods</dt><dd>modeling · inference · HPC</dd></div>
-				</dl>
-			</aside>
-		</div>
+		<img
+			class="profile-photo"
+			src={withBase('profile.jpg')}
+			alt="Portrait of G. Blake Pierpoint"
+			width="560"
+			height="560"
+			fetchpriority="high"
+		/>
 	</section>
 
 	<section class="section shell" aria-labelledby="work-heading">
 		<div class="section-heading">
-			<div><p class="eyebrow">selected work</p><h2 id="work-heading">Research software and open projects</h2></div>
+			<div><p class="eyebrow">research</p><h2 id="work-heading">Selected projects</h2></div>
 			<a href={withBase('software/')}>view all</a>
 		</div>
 		<div class="card-grid">
@@ -102,7 +92,7 @@ const writing = [
 
 	<section class="section shell" aria-labelledby="notes-heading">
 		<div class="section-heading">
-			<div><p class="eyebrow">writing</p><h2 id="notes-heading">Physics, medicine, and ideas</h2></div>
+			<div><p class="eyebrow">writing</p><h2 id="notes-heading">Selected essays</h2></div>
 			<a href={siteConfig.medium}>all writing on Medium ↗</a>
 		</div>
 		<ol class="list-stack">
@@ -120,19 +110,10 @@ const writing = [
 </BaseLayout>
 
 <style>
-	.hero { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 2rem; align-items: start; padding-block: 3rem; border-bottom: 1px solid var(--border); }
+	.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding-block: 3rem; border-bottom: 1px solid var(--border); }
 	.hero h1 { margin-bottom: 0.35rem; }
 	.role { margin-bottom: 1rem; color: var(--text); font-family: var(--mono); font-size: 0.8rem; }
-	.hero-side { display: grid; gap: 0.75rem; }
-	.profile-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
-	.hero-note { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
-	.panel-title { margin: 0; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border); color: var(--text-strong); font-family: var(--mono); font-size: 0.75rem; font-weight: 600; }
-	.panel-title span { margin-right: 0.35rem; color: var(--green); }
-	.hero-note dl { margin: 0; padding: 0.25rem 0.8rem; }
-	.hero-note dl div { display: grid; grid-template-columns: 7rem 1fr; gap: 0.75rem; padding-block: 0.55rem; border-top: 1px solid var(--border); }
-	.hero-note dl div:first-child { border-top: 0; }
-	.hero-note dt, .hero-note dd { margin: 0; font-family: var(--mono); font-size: 0.72rem; }
-	.hero-note dt { color: var(--muted); }
-	.hero-note dd { color: var(--text); }
-	@media (max-width: 48rem) { .hero { grid-template-columns: 1fr; } .hero-side { max-width: 22rem; } }
+	.profile-photo { display: block; width: 8rem; height: 8rem; object-fit: cover; border: 2px solid var(--border-strong); border-radius: 50%; background: var(--panel); }
+	@media (max-width: 40rem) { .hero { gap: 1rem; } .profile-photo { width: 6rem; height: 6rem; } }
+	@media (max-width: 28rem) { .profile-photo { width: 5rem; height: 5rem; } }
 </style>

@@ -11,13 +11,13 @@ const projects = (await getCollection('projects')).sort((a, b) => Number(b.data.
 	<PageIntro
 		eyebrow="~/software"
 		title="Projects"
-		description="Selected scientific software, analysis pipelines, and reproducible research releases."
+		description="GitHub repositories for research code and analysis projects."
 	/>
 
 	<section class="section shell" aria-labelledby="projects-heading">
 		<div class="section-heading">
-			<div><p class="eyebrow">repositories</p><h2 id="projects-heading">Open work</h2></div>
-			<p class="lede">Public code and derived outputs are linked where available; raw clinical and EEG data are not redistributed.</p>
+			<div><p class="eyebrow">repositories</p><h2 id="projects-heading">Research projects</h2></div>
+			<p class="lede">Raw clinical and EEG data are not hosted here.</p>
 		</div>
 		<div class="card-grid">
 			{projects.map((project) => (

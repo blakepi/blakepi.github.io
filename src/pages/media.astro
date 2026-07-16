@@ -4,8 +4,8 @@ import PageIntro from '../components/PageIntro.astro';
 import { siteConfig } from '../config';
 
 const videos = [
-	{ id: '9weN4mOESXk', title: "How to Solve Schrödinger's Equation for the Infinite Square Well Potential", format: 'Animated physics · 7:16', description: 'Boundary conditions, quantized energies, and stationary states in the canonical infinite-well problem.' },
-	{ id: 'DgPBDITOBzE', title: "How to Solve Schrödinger's Equation Using Separation of Variables", format: 'Animated physics · 5:35', description: 'A compact visual derivation of the time-independent and time-dependent factors of the wavefunction.' },
+	{ id: '9weN4mOESXk', title: "How to Solve Schrödinger's Equation for the Infinite Square Well Potential", format: 'Animated physics · 7:16', description: 'Boundary conditions, energy levels, and stationary states for the infinite square well.' },
+	{ id: 'DgPBDITOBzE', title: "How to Solve Schrödinger's Equation Using Separation of Variables", format: 'Animated physics · 5:35', description: 'Separation of the time-dependent Schrödinger equation into spatial and temporal equations.' },
 ];
 ---
 
@@ -13,7 +13,7 @@ const videos = [
 	<PageIntro
 		eyebrow="~/videos"
 		title="Physics videos"
-		description="Short animated explanations of foundational ideas in quantum mechanics and mathematical physics."
+		description="Animated explanations of quantum mechanics and mathematical physics."
 	/>
 
 	<section class="section shell" aria-labelledby="videos-heading">
@@ -37,8 +37,8 @@ const videos = [
 	</section>
 
 	<section class="section shell two-column">
-		<div><p class="eyebrow">format</p><h2>Physics, drawn out</h2></div>
-		<div class="prose"><p>The channel uses animation to make the mathematical structure of physics visible: how a separation ansatz changes an equation, how boundary conditions quantize a system, and how the formal result connects to physical intuition.</p><p>Source code for the infinite-square-well animation is available on <a href="https://github.com/blakepi/Infinite-Square-Well-Code">GitHub</a>.</p></div>
+		<div><p class="eyebrow">source code</p><h2>Animation code</h2></div>
+		<div class="prose"><p>Source code for the infinite square well animation is available on <a href="https://github.com/blakepi/Infinite-Square-Well-Code">GitHub</a>.</p></div>
 	</section>
 </BaseLayout>
 
