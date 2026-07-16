@@ -1,7 +1,7 @@
 ---
 title: "OpenNeuro TBI EEG Falsification Analysis"
 description: "Analysis of candidate resting EEG findings in public traumatic brain injury data."
-status: "analysis repository"
+status: "Research release"
 technologies: [Python, EEG, Falsification, Open science]
 repository: "https://github.com/blakepi/openneuro-tbi-eeg-falsification"
 featured: false

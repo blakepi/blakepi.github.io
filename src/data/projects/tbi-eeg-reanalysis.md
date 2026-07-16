@@ -1,7 +1,7 @@
 ---
 title: "Leakage-Safe TBI EEG Reanalysis"
 description: "OpenNeuro reanalysis of candidate EEG biomarkers after mild traumatic brain injury."
-status: "analysis repository"
+status: "Research release"
 technologies: [Python, EEG, OpenNeuro, Reproducibility]
 repository: "https://github.com/blakepi/openneuro-tbi-eeg-biomarker-reanalysis"
 featured: true

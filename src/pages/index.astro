@@ -2,27 +2,27 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig, withBase } from '../config';
 
-const projects = [
+const highlights = [
 	{
-		status: 'public repository',
-		title: 'Suppression-aware epilepsy mortality atlas',
-		description: 'Bayesian analysis of county-level epilepsy and status epilepticus mortality in the United States.',
-		url: 'https://github.com/blakepi/epilepsy-status-mortality-suppression-atlas-2019-2024',
-		technologies: ['Python', 'Bayesian inference', 'HPC'],
+		status: 'Peer-reviewed article',
+		title: 'Electroconvulsive Therapy for Refractory Anxiety and Depression in Superficial Siderosis',
+		description: 'Case report published in Clinical Neuropharmacology.',
+		url: 'https://doi.org/10.1097/WNF.0000000000000660',
+		detail: 'Clinical Neuropharmacology · 2026',
 	},
 	{
-		status: 'manuscript repository',
-		title: 'SPINE divider residuals',
+		status: 'Manuscript under review',
+		title: 'SPINE: Load-Normalized Divider Residuals',
 		description: 'Compartmental modeling of spine-neck resistance, dendritic load, and synaptic transfer.',
 		url: 'https://github.com/blakepi/spine-divider-residuals',
-		technologies: ['Python', 'Computational neuroscience', 'Biophysics'],
+		detail: 'Python · Computational neuroscience · Biophysics',
 	},
 	{
-		status: 'analysis repository',
-		title: 'Leakage-safe TBI EEG reanalysis',
-		description: 'OpenNeuro reanalysis of candidate EEG biomarkers after mild traumatic brain injury.',
-		url: 'https://github.com/blakepi/openneuro-tbi-eeg-biomarker-reanalysis',
-		technologies: ['EEG', 'OpenNeuro', 'Reproducibility'],
+		status: 'Public research release',
+		title: 'Suppression-Aware Epilepsy Mortality Atlas',
+		description: 'Bayesian analysis of county-level epilepsy and status epilepticus mortality in the United States.',
+		url: 'https://github.com/blakepi/epilepsy-status-mortality-suppression-atlas-2019-2024',
+		detail: 'Python · Bayesian inference · Public health',
 	},
 ];
 
@@ -36,14 +36,8 @@ const writing = [
 	{
 		date: '2023-09-01',
 		title: 'Proton Decay and the Pursuit of Grand Unification',
-		description: 'An overview of proton decay and grand unified theories.',
+		description: 'What the observation of proton decay would mean for grand unified theories.',
 		url: 'https://medium.com/@blakepi/proton-decay-and-the-pursuit-of-grand-unification-e75a8e51916',
-	},
-	{
-		date: '2022-10-24',
-		title: 'The Growing Rift in Our Expanding Universe',
-		description: 'An overview of dark energy and the Hubble tension.',
-		url: 'https://medium.com/@blakepi/the-dark-energy-divide-in-our-expanding-universe-3b1d0ba4ac8',
 	},
 ];
 ---
@@ -51,14 +45,13 @@ const writing = [
 <BaseLayout>
 	<section class="hero shell">
 		<div class="hero-copy">
-			<p class="eyebrow">profile.md</p>
 			<h1>G. Blake Pierpoint</h1>
-			<p class="role">Medical student · Computational researcher · Physics graduate</p>
-			<p class="lede">I am a medical student with a background in physics and engineering. My work includes computational neuroscience, clinical research, EEG analysis, Bayesian modeling, and scientific software.</p>
+			<p class="role">Medical student · Computational neuroscience researcher</p>
+			<p class="lede">I study dendritic biophysics, EEG, and neurologic disease using computational models and public clinical datasets. Before medical school, I studied physics and worked in engineering.</p>
 			<div class="button-row">
-				<a class="button" href={withBase('research/')}>research</a>
-				<a class="button secondary" href={withBase('software/')}>projects</a>
-				<a class="button secondary" href={siteConfig.medium}>writing ↗</a>
+				<a class="button" href={withBase('research/')}>Research</a>
+				<a class="button secondary" href={withBase('cv/')}>CV</a>
+				<a class="button secondary" href={siteConfig.linkedin}>LinkedIn</a>
 			</div>
 		</div>
 		<img
@@ -73,47 +66,58 @@ const writing = [
 
 	<section class="section shell" aria-labelledby="work-heading">
 		<div class="section-heading">
-			<div><p class="eyebrow">research</p><h2 id="work-heading">Selected projects</h2></div>
-			<a href={withBase('software/')}>view all</a>
+			<h2 id="work-heading">Selected work</h2>
+			<a href={withBase('research/')}>Research and publications</a>
 		</div>
 		<div class="card-grid">
-			{projects.map((project) => (
+			{highlights.map((item) => (
 				<article class="card">
-					<p class="meta">{project.status}</p>
-					<h3><a href={project.url}>{project.title}</a></h3>
-					<p>{project.description}</p>
-					<ul class="tag-list" aria-label="Methods">
-						{project.technologies.map((technology) => <li>{technology}</li>)}
-					</ul>
+					<p class="meta">{item.status}</p>
+					<h3><a href={item.url}>{item.title}</a></h3>
+					<p>{item.description}</p>
+					<p class="detail-line">{item.detail}</p>
 				</article>
 			))}
 		</div>
 	</section>
 
-	<section class="section shell" aria-labelledby="notes-heading">
-		<div class="section-heading">
-			<div><p class="eyebrow">writing</p><h2 id="notes-heading">Selected essays</h2></div>
-			<a href={siteConfig.medium}>all writing on Medium ↗</a>
+	<section class="section shell home-secondary">
+		<div>
+			<div class="section-heading compact">
+				<h2>Writing</h2>
+				<a href={siteConfig.medium}>Medium</a>
+			</div>
+			<ol class="compact-list">
+				{writing.map((post) => (
+					<li>
+						<time datetime={post.date}>{post.date.slice(0, 4)}</time>
+						<div><h3><a href={post.url}>{post.title}</a></h3><p>{post.description}</p></div>
+					</li>
+				))}
+			</ol>
 		</div>
-		<ol class="list-stack">
-			{writing.map((post) => (
-				<li>
-					<time class="number" datetime={post.date}>{post.date}</time>
-					<div>
-						<h3><a href={post.url}>{post.title}</a></h3>
-						<p class="muted">{post.description}</p>
-					</div>
-				</li>
-			))}
-		</ol>
+		<div class="video-note">
+			<h2>Physics videos</h2>
+			<p>Animated explanations of quantum mechanics and mathematical physics.</p>
+			<p><a href={withBase('media/')}>Selected videos</a> · <a href={siteConfig.youtube}>YouTube channel</a></p>
+		</div>
 	</section>
 </BaseLayout>
 
 <style>
-	.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding-block: 3rem; border-bottom: 1px solid var(--border); }
+	.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: center; padding-block: 4.5rem; border-bottom: 1px solid var(--border); }
 	.hero h1 { margin-bottom: 0.35rem; }
-	.role { margin-bottom: 1rem; color: var(--text); font-family: var(--mono); font-size: 0.8rem; }
-	.profile-photo { display: block; width: 8rem; height: 8rem; object-fit: cover; border: 2px solid var(--border-strong); border-radius: 50%; background: var(--panel); }
-	@media (max-width: 40rem) { .hero { gap: 1rem; } .profile-photo { width: 6rem; height: 6rem; } }
+	.role { margin-bottom: 1rem; color: var(--text); font-size: 0.9rem; font-weight: 600; }
+	.profile-photo { display: block; width: 7rem; height: 7rem; object-fit: cover; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--panel); }
+	.detail-line { margin-top: auto; color: var(--muted); font-size: 0.76rem !important; }
+	.home-secondary { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.6fr); gap: 4rem; }
+	.section-heading.compact { margin-bottom: 0.5rem; }
+	.compact-list { margin: 0; padding: 0; list-style: none; }
+	.compact-list li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--border); }
+	.compact-list time { color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+	.compact-list h3, .compact-list p { margin-bottom: 0.25rem; }
+	.compact-list p, .video-note p { color: var(--muted); font-size: 0.875rem; }
+	.video-note { align-self: start; padding-top: 0.15rem; }
+	@media (max-width: 40rem) { .hero { gap: 1.25rem; padding-block: 3rem; } .profile-photo { width: 6rem; height: 6rem; } .home-secondary { grid-template-columns: 1fr; gap: 2.5rem; } }
 	@media (max-width: 28rem) { .profile-photo { width: 5rem; height: 5rem; } }
 </style>

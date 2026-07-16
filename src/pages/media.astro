@@ -11,15 +11,14 @@ const videos = [
 
 <BaseLayout title="Physics Videos" description="Animated physics videos by G. Blake Pierpoint.">
 	<PageIntro
-		eyebrow="~/videos"
 		title="Physics videos"
-		description="Animated explanations of quantum mechanics and mathematical physics."
+		description="Short animated explanations of quantum mechanics and mathematical physics."
 	/>
 
 	<section class="section shell" aria-labelledby="videos-heading">
 		<div class="section-heading">
-			<div><p class="eyebrow">YouTube</p><h2 id="videos-heading">Selected videos</h2></div>
-			<a href={siteConfig.youtube}>visit channel ↗</a>
+			<h2 id="videos-heading">Selected videos</h2>
+			<a href={siteConfig.youtube}>Visit YouTube channel</a>
 		</div>
 		<div class="card-grid video-grid">
 			{videos.map((video) => (
@@ -37,7 +36,7 @@ const videos = [
 	</section>
 
 	<section class="section shell two-column">
-		<div><p class="eyebrow">source code</p><h2>Animation code</h2></div>
+		<div><h2>Animation code</h2></div>
 		<div class="prose"><p>Source code for the infinite square well animation is available on <a href="https://github.com/blakepi/Infinite-Square-Well-Code">GitHub</a>.</p></div>
 	</section>
 </BaseLayout>

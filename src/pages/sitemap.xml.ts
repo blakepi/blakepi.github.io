@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 
-const staticRoutes = ['', 'about/', 'research/', 'software/', 'blog/', 'media/', 'cv/', 'contact/'];
+const staticRoutes = ['', 'about/', 'research/', 'software/', 'blog/', 'media/', 'cv/'];
 
 export const GET: APIRoute = async () => {
 	const projects = await getCollection('projects');

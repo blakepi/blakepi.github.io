@@ -1,7 +1,7 @@
 export const siteConfig = {
 	name: 'G. Blake Pierpoint',
 	fullName: 'G. Blake Pierpoint',
-	description: 'Medicine, computational neuroscience, physics, and scientific software.',
+	description: 'Medical student and computational neuroscience researcher.',
 	github: 'https://github.com/blakepi',
 	youtube: 'https://www.youtube.com/@blakepi-physicsvideos3855',
 	medium: 'https://medium.com/@blakepi',
@@ -10,14 +10,12 @@ export const siteConfig = {
 };
 
 export const navigation = [
-	{ label: 'Home', href: '' },
 	{ label: 'About', href: 'about/' },
 	{ label: 'Research', href: 'research/' },
 	{ label: 'Projects', href: 'software/' },
 	{ label: 'Writing', href: 'blog/' },
 	{ label: 'Videos', href: 'media/' },
 	{ label: 'CV', href: 'cv/' },
-	{ label: 'Contact', href: 'contact/' },
 ] as const;
 
 export function withBase(path = '') {

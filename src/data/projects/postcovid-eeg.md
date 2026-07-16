@@ -1,7 +1,7 @@
 ---
 title: "Post-COVID EEG Reproducibility"
 description: "OpenNeuro analysis of EEG findings after post-COVID illness."
-status: "work in progress"
+status: "Active"
 technologies: [Python, EEG, BIDS, OpenNeuro]
 repository: "https://github.com/blakepi/postcovid-eeg-openneuro-reanalysis"
 featured: false

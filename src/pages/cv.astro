@@ -6,59 +6,70 @@ import { withBase } from '../config';
 
 <BaseLayout title="CV" description="Selected experience, training, scholarship, leadership, and recognition for G. Blake Pierpoint.">
 	<PageIntro
-		eyebrow="~/cv"
-		title="Selected experience"
-		description="Selected research, employment, education, leadership, and awards."
+		title="CV"
+		description="Selected research, clinical, technical, teaching, and leadership experience."
 	/>
 
 	<section class="section shell cv-layout">
 		<aside>
-			<p class="eyebrow">overview</p>
-			<p class="muted cv-note">Publications and code are listed on the Research and Projects pages.</p>
-			<div class="button-row"><a class="button secondary" href={withBase('research/')}>research</a><a class="button secondary" href={withBase('software/')}>projects</a></div>
+			<p class="cv-note">This is a selective web CV. Publications and public code are listed separately.</p>
+			<nav class="cv-nav" aria-label="CV sections">
+				<a href="#research">Research</a>
+				<a href="#professional">Professional</a>
+				<a href="#teaching">Teaching and leadership</a>
+				<a href="#education">Education</a>
+				<a href="#awards">Awards</a>
+			</nav>
+			<div class="button-row"><a class="button secondary" href={withBase('research/')}>Publications</a><a class="button secondary" href={withBase('software/')}>Projects</a></div>
 		</aside>
 		<div>
-			<section class="cv-section">
-				<p class="eyebrow">Research</p>
-				<ol class="list-stack">
-					<li><span class="number">2023-present</span><div><h3>Computational neuroscience and epileptogenesis</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Develops and validates compartmental models of dendritic spine morphology, synaptic transfer, and neuronal excitability using Python and high-performance computing.</p></div></li>
-					<li><span class="number">2026-present</span><div><h3>Neurologic data science</h3><p>Independent and collaborative research</p><p class="muted">Conducts EEG reanalyses and Bayesian modeling studies in traumatic brain injury, post-COVID illness, and epilepsy mortality.</p></div></li>
-					<li><span class="number">2024-present</span><div><h3>Clinical research</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Contributes to research in autoimmune neurology, chronic rhinosinusitis, and advanced heart failure.</p></div></li>
+			<section class="cv-section" id="research">
+				<h2>Research</h2>
+				<ol class="cv-list">
+					<li><time>Nov 2023 to present</time><div><h3>Dendritic Spine Analysis in Epileptogenesis</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Independent development and validation of compartmental models using Python, NEURON, NeuroMorpho reconstructions, and high-performance computing. Outputs include two first-author manuscripts under review, conference presentations, and an invention disclosure.</p></div></li>
+					<li><time>Jan 2026 to present</time><div><h3>Autoimmune Neurology Case Report</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Clinical synthesis, literature review, and poster development for a case of severe seropositive Bickerstaff brainstem encephalitis. Accepted for presentation at the AAN Autoimmune Neurology Conference.</p></div></li>
+					<li><time>Jun 2024 to present</time><div><h3>Nasal Biomarker Research in Chronic Rhinosinusitis</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Study of nasal nitric oxide and acoustic rhinometry as measures of local inflammation and nasal patency. Presented through Summer Scholars, Research Day, and regional venues.</p></div></li>
+					<li><time>Jan 2024 to present</time><div><h3>Pre-LVAD Ventricular Tachycardia and Heart Failure Outcomes</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Cohort definitions, variable selection, and outcomes analysis using the STS/INTERMACS database.</p></div></li>
+					<li><time>Jan 2021 to Aug 2022</time><div><h3>Quantum Astrochemistry and High-Performance Computing</h3><p>University of Maryland, College Park</p><p class="muted">Optimization of Gaussian and SLURM workflows on the Deepthought 2 and Zaratan computing clusters.</p></div></li>
 				</ol>
 			</section>
 
-			<section class="cv-section">
-				<p class="eyebrow">Technical experience</p>
-				<ol class="list-stack">
-					<li><span class="number">2022-2023</span><div><h3>Space Systems Engineer</h3><p>Johns Hopkins University Applied Physics Laboratory</p><p class="muted">Built MATLAB simulations and a kinematic state propagator for satellite constellation and infrared sensor systems. Tested sensor and image processing models.</p></div></li>
-					<li><span class="number">2021-2022</span><div><h3>Quantum astrochemistry HPC research</h3><p>University of Maryland</p><p class="muted">Optimized Gaussian and SLURM workflows on the Deepthought 2 and Zaratan computing clusters.</p></div></li>
-					<li><span class="number">2019</span><div><h3>Pediatric LVAD flow imaging</h3><p>Pennsylvania State University</p><p class="muted">Collected particle-image-velocimetry data for pediatric ventricular-assist-device models and design optimization.</p></div></li>
+			<section class="cv-section" id="professional">
+				<h2>Professional and service experience</h2>
+				<ol class="cv-list">
+					<li><time>Mar 2024 to present</time><div><h3>Emergency Medical Technician</h3><p>Plaza Volunteer Rescue Squad · Virginia Beach</p><p class="muted">Approximately 190 hours of basic life support, emergency response, patient assessment, and transport.</p></div></li>
+					<li><time>Nov 2022 to Jun 2023</time><div><h3>Space Systems Engineer</h3><p>Johns Hopkins University Applied Physics Laboratory</p><p class="muted">MATLAB simulation, kinematic state propagation, infrared sensor modeling, and image processing for satellite systems.</p></div></li>
+					<li><time>Jun 2019 to Mar 2020</time><div><h3>Medical Scribe</h3><p>Shady Grove Adventist Hospital Emergency Department</p><p class="muted">Documentation of emergency physician encounters, examinations, diagnoses, and treatment plans.</p></div></li>
+					<li><time>Jan 2019 to May 2019</time><div><h3>Pediatric LVAD Flow Imaging</h3><p>Pennsylvania State University</p><p class="muted">Particle image velocimetry for pediatric ventricular-assist-device models and design optimization.</p></div></li>
 				</ol>
 			</section>
 
-			<section class="cv-section">
-				<p class="eyebrow">Education</p>
-				<ol class="list-stack">
-					<li><span class="number">2027</span><div><h3>Doctor of Medicine, anticipated</h3><p>Eastern Virginia Medical School at Old Dominion University</p></div></li>
-					<li><span class="number">2022</span><div><h3>BS, Physics · Departmental Honors</h3><p>University of Maryland, College Park</p></div></li>
+			<section class="cv-section" id="teaching">
+				<h2>Teaching and leadership</h2>
+				<ol class="cv-list">
+					<li><time>May 2026 to present</time><div><h3>Founding President, AAN Student Interest Group in Neurology</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Founded the institution's AAN-affiliated student group and coordinates neurology events, mentorship, research resources, and career programming.</p></div></li>
+					<li><time>May 2026 to present</time><div><h3>Course Instructor, Foundations of Clinical Neuroscience</h3><p>ODU Office of International Collaboration</p><p class="muted">Co-developed and teaches a five-week curriculum in neuroanatomy, physiology, pathology, pharmacology, and clinical neurology.</p></div></li>
+					<li><time>Jan 2024 to present</time><div><h3>Admissions Ambassador</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Medical school applicant interviews and structured feedback to the admissions committee.</p></div></li>
+					<li><time>Nov 2023 to present</time><div><h3>Student Representative, Preclinical Education Subcommittee</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Student representation in preclinical curriculum evaluation and improvement.</p></div></li>
+					<li><time>Jan 2021 to May 2022</time><div><h3>Supplemental Instructor and Program Mentor</h3><p>University of Maryland, College Park</p><p class="muted">Led Organic Chemistry II and Biochemistry I review sessions and mentored five supplemental instructors.</p></div></li>
 				</ol>
 			</section>
 
-			<section class="cv-section">
-				<p class="eyebrow">Leadership and service</p>
-				<ol class="list-stack">
-					<li><span class="number">2026-present</span><div><h3>Founding President, AAN Student Interest Group in Neurology</h3><p>Established an AAN-affiliated student group and coordinates neurology events and mentorship.</p></div></li>
-					<li><span class="number">2024-present</span><div><h3>Emergency Medical Technician</h3><p>Plaza Volunteer Rescue Squad · Virginia Beach</p><p class="muted">Provides basic life support, emergency response, and patient transport.</p></div></li>
-					<li><span class="number">2023-present</span><div><h3>Medical school service</h3><p>Admissions Ambassador and student representative to the Preclinical Education Subcommittee.</p></div></li>
+			<section class="cv-section" id="education">
+				<h2>Education</h2>
+				<ol class="cv-list">
+					<li><time>Aug 2023 to 2027</time><div><h3>Doctor of Medicine, anticipated</h3><p>Eastern Virginia Medical School at Old Dominion University</p></div></li>
+					<li><time>Aug 2019 to May 2022</time><div><h3>Bachelor of Science in Physics, Departmental Honors</h3><p>University of Maryland, College Park</p></div></li>
 				</ol>
 			</section>
 
-			<section class="cv-section">
-				<p class="eyebrow">Selected recognition</p>
-				<ol class="list-stack">
-					<li><span class="number">2024</span><div><h3>Kate Ferguson Award</h3><p>Best project addressing health disparities · Brock Virginia Health Sciences at ODU</p></div></li>
-					<li><span class="number">2023</span><div><h3>Captain David Brown Aerospace and Medical Research Scholarship</h3><p>Eastern Virginia Medical School</p></div></li>
-					<li><span class="number">2022</span><div><h3>Valedictorian, Emergency Medical Technician Course</h3><p>George Washington University Medical Faculty Associates</p></div></li>
+			<section class="cv-section" id="awards">
+				<h2>Selected awards</h2>
+				<ol class="cv-list awards-list">
+					<li><time>Aug 2024</time><div><h3>Kate Ferguson Award</h3><p>Best project addressing health disparities · Brock Virginia Health Sciences at ODU</p></div></li>
+					<li><time>Dec 2023</time><div><h3>Captain David Brown Aerospace and Medical Research Scholarship</h3><p>Eastern Virginia Medical School</p></div></li>
+					<li><time>May 2022</time><div><h3>Valedictorian, Emergency Medical Technician Course</h3><p>George Washington University Medical Faculty Associates</p></div></li>
+					<li><time>Dec 2021</time><div><h3>Most Innovative Instructor</h3><p>Guided Study Sessions · University of Maryland</p></div></li>
 				</ol>
 			</section>
 		</div>
@@ -66,9 +77,18 @@ import { withBase } from '../config';
 </BaseLayout>
 
 <style>
-	.cv-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; }
+	.cv-layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 3.5rem; }
 	.cv-layout aside { align-self: start; position: sticky; top: 5rem; }
-	.cv-note { margin-top: 0; font-size: 0.82rem; }
-	.cv-section + .cv-section { margin-top: 2.5rem; }
+	.cv-note { margin-top: 0; color: var(--muted); font-size: 0.82rem; }
+	.cv-nav { display: grid; gap: 0.4rem; margin-block: 1.25rem; font-size: 0.8rem; }
+	.cv-section { scroll-margin-top: 5rem; }
+	.cv-section + .cv-section { margin-top: 3rem; }
+	.cv-section h2 { margin-bottom: 0.75rem; }
+	.cv-list { margin: 0; padding: 0; border-top: 1px solid var(--border); list-style: none; }
+	.cv-list li { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--border); }
+	.cv-list time { color: var(--muted); font-family: var(--mono); font-size: 0.72rem; }
+	.cv-list h3, .cv-list p { margin-bottom: 0.3rem; }
+	.cv-list p { font-size: 0.88rem; }
 	@media (max-width: 44rem) { .cv-layout { grid-template-columns: 1fr; } .cv-layout aside { position: static; } }
+	@media (max-width: 34rem) { .cv-list li { grid-template-columns: 1fr; gap: 0.35rem; } }
 </style>
