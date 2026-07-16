@@ -1,33 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import { siteConfig } from '../config';
+import { siteConfig, withBase } from '../config';
 ---
 
 <BaseLayout title="About" description="About G. Blake Pierpoint: medicine, computational neuroscience, physics, and scientific software.">
 	<PageIntro
-		eyebrow="~/about"
 		title="About"
-		description="Medical student, computational researcher, and physics graduate."
+		description="Medicine, computational research, and a background in physics and engineering."
 	/>
 
 	<section class="section shell two-column">
-		<div><p class="eyebrow">profile</p><h2>Background</h2></div>
+		<div><h2>Background</h2></div>
 		<div class="prose">
-			<p>I am an MD candidate at Eastern Virginia Medical School at Old Dominion University. My current research includes dendritic spine modeling, EEG reanalysis, clinical neurology, and epilepsy mortality.</p>
-			<p>I studied physics at the University of Maryland and previously worked in quantum astrochemistry and space systems engineering.</p>
-			<p>Most of my computational work uses Python, MATLAB, and high-performance computing. Public code and project documentation are available on the Projects page.</p>
-			<h3>Other interests</h3>
-			<p>I write on <a href={siteConfig.medium}>Medium</a> and make animated <a href={siteConfig.youtube}>physics videos on YouTube</a>. I also enjoy piano, music production, indie game development, and strength training.</p>
+			<p>I am an MD candidate at Eastern Virginia Medical School at Old Dominion University. My research includes dendritic spine modeling, EEG reanalysis, clinical neurology, and county-level epilepsy mortality.</p>
+			<p>Before medical school, I studied physics at the University of Maryland, conducted quantum astrochemistry research, and worked as a space systems engineer at the Johns Hopkins University Applied Physics Laboratory.</p>
+			<p>My computational work uses Python, MATLAB, compartmental modeling, Bayesian methods, and high-performance computing. Code and documentation for public projects are available through the <a href={withBase('software/')}>Projects</a> page.</p>
 		</div>
 	</section>
 
-	<section class="section shell" aria-labelledby="range-heading">
-		<div class="section-heading"><div><p class="eyebrow">work</p><h2 id="range-heading">Research areas and tools</h2></div></div>
-		<div class="card-grid">
-			<article class="card"><p class="number">01</p><h3>Computational neuroscience</h3><p>Compartmental modeling, dendritic integration, epilepsy, and EEG analysis.</p></article>
-			<article class="card"><p class="number">02</p><h3>Statistics</h3><p>Bayesian modeling, sensitivity analysis, uncertainty, and validation.</p></article>
-			<article class="card"><p class="number">03</p><h3>Scientific computing</h3><p>Python, MATLAB, high-performance computing, and research software.</p></article>
+	<section class="section shell two-column">
+		<div><h2>Outside research</h2></div>
+		<div class="prose">
+			<p>I write essays and science explainers on <a href={siteConfig.medium}>Medium</a> and make animated <a href={siteConfig.youtube}>physics videos on YouTube</a>. I have played piano for more than fifteen years and also work on music production and indie game development.</p>
+			<p>I volunteer as an emergency medical technician and teach clinical neuroscience through the ODU Office of International Collaboration.</p>
 		</div>
 	</section>
 </BaseLayout>

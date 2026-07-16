@@ -1,7 +1,7 @@
 ---
 title: "SPINE: Load-Normalized Divider Residuals"
 description: "Compartmental modeling of spine-neck resistance, dendritic load, and synaptic transfer."
-status: "manuscript repository"
+status: "Under review"
 technologies: [Python, Computational neuroscience, Biophysics, Validation]
 repository: "https://github.com/blakepi/spine-divider-residuals"
 featured: true

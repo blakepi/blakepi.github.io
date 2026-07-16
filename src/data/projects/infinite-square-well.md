@@ -1,7 +1,7 @@
 ---
 title: "Infinite Square Well Animation"
 description: "Manim source code for an animated derivation of the quantum infinite-square-well solution."
-status: "video source code"
+status: "Source code"
 technologies: [Python, Manim, Quantum mechanics, Animation]
 repository: "https://github.com/blakepi/Infinite-Square-Well-Code"
 featured: false

@@ -18,16 +18,18 @@ const { Content } = await render(project);
 
 <BaseLayout title={project.data.title} description={project.data.description}>
 	<article class="article-shell">
-		<a class="back-link" href={withBase('software/')}>../software</a>
+		<a class="back-link" href={withBase('software/')}>Projects</a>
 		<header class="article-header">
-			<p class="eyebrow">README.md · {project.data.status}</p>
+			<p class="meta">{project.data.status}</p>
 			<h1>{project.data.title}</h1>
 			<p class="lede">{project.data.description}</p>
-			<ul class="tag-list" aria-label="Technologies">
-				{project.data.technologies.map((technology) => <li>{technology}</li>)}
-			</ul>
-			{project.data.repository && <a class="button" href={project.data.repository}>repository</a>}
+			<p class="project-methods"><strong>Methods:</strong> {project.data.technologies.join(' · ')}</p>
+			{project.data.repository && <a class="button" href={project.data.repository}>View code</a>}
 		</header>
 		<div class="article-body prose"><Content /></div>
 	</article>
 </BaseLayout>
+
+<style>
+	.project-methods { margin-block: 1rem; color: var(--muted); font-size: 0.85rem; }
+</style>

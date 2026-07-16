@@ -9,28 +9,28 @@ const projects = (await getCollection('projects')).sort((a, b) => Number(b.data.
 
 <BaseLayout title="Projects & GitHub" description="Selected scientific software and reproducible research releases by G. Blake Pierpoint.">
 	<PageIntro
-		eyebrow="~/software"
 		title="Projects"
-		description="GitHub repositories for research code and analysis projects."
+		description="Public repositories, analysis releases, and selected scientific software."
 	/>
 
 	<section class="section shell" aria-labelledby="projects-heading">
 		<div class="section-heading">
-			<div><p class="eyebrow">repositories</p><h2 id="projects-heading">Research projects</h2></div>
-			<p class="lede">Raw clinical and EEG data are not hosted here.</p>
+			<h2 id="projects-heading">Research and code</h2>
 		</div>
 		<div class="card-grid">
 			{projects.map((project) => (
 				<article class="card">
-					<p class="meta">{project.data.status}{project.data.featured && ' · Featured'}</p>
+					<p class="meta">{project.data.status}</p>
 					<h3><a href={withBase(`software/${project.id}/`)}>{project.data.title}</a></h3>
 					<p>{project.data.description}</p>
-					<ul class="tag-list" aria-label="Technologies">
-						{project.data.technologies.map((technology) => <li>{technology}</li>)}
-					</ul>
-					<a class="card-link" href={withBase(`software/${project.id}/`)}>project notes</a>
+					<p class="methods"><strong>Methods:</strong> {project.data.technologies.join(' · ')}</p>
+					<a class="card-link" href={withBase(`software/${project.id}/`)}>View project</a>
 				</article>
 			))}
 		</div>
 	</section>
 </BaseLayout>
+
+<style>
+	.methods { margin-top: auto; color: var(--muted); font-size: 0.76rem !important; }
+</style>

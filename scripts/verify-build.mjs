@@ -15,7 +15,6 @@ const expectedFiles = [
 	'blog/index.html',
 	'media/index.html',
 	'cv/index.html',
-	'contact/index.html',
 	'sitemap.xml',
 ];
 

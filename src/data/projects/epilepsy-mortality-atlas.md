@@ -1,7 +1,7 @@
 ---
 title: "Suppression-Aware Epilepsy Mortality Atlas"
 description: "Bayesian analysis of county-level epilepsy and status epilepticus mortality in the United States, 2019–2024."
-status: "public repository"
+status: "Public release"
 technologies: [Python, Bayesian inference, HPC, Public health]
 repository: "https://github.com/blakepi/epilepsy-status-mortality-suppression-atlas-2019-2024"
 featured: true
