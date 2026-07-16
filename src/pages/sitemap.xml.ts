@@ -1,17 +1,13 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 
-const staticRoutes = ['', 'about/', 'research/', 'software/', 'teaching/', 'blog/', 'media/', 'cv/', 'contact/'];
+const staticRoutes = ['', 'about/', 'research/', 'software/', 'blog/', 'media/', 'cv/', 'contact/'];
 
 export const GET: APIRoute = async () => {
-	const [posts, projects] = await Promise.all([
-		getCollection('blog', ({ data }) => !data.draft),
-		getCollection('projects'),
-	]);
+	const projects = await getCollection('projects');
 	const root = new URL(import.meta.env.BASE_URL, import.meta.env.SITE);
 	const routes = [
 		...staticRoutes,
-		...posts.map((post) => `blog/${post.id}/`),
 		...projects.map((project) => `software/${project.id}/`),
 	];
 	const body = routes

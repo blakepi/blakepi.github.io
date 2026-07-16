@@ -80,11 +80,12 @@ const isCurrent = (href: string) =>
 
 		<footer class="site-footer">
 			<div class="shell footer-grid">
-				<p class="footer-name">{siteConfig.name} / personal-site</p>
+				<p class="footer-name">{siteConfig.name}</p>
 				<div class="footer-links" aria-label="Social links">
 					<a href={siteConfig.github}>GitHub</a>
+					<a href={siteConfig.medium}>Medium</a>
 					<a href={siteConfig.youtube}>YouTube</a>
-					<a href={`mailto:${siteConfig.email}`}>Email</a>
+					<a href={siteConfig.orcid}>ORCID</a>
 				</div>
 				<p class="footer-meta">© {new Date().getFullYear()} · Astro · GitHub Pages</p>
 			</div>

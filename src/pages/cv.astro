@@ -4,22 +4,63 @@ import PageIntro from '../components/PageIntro.astro';
 import { withBase } from '../config';
 ---
 
-<BaseLayout title="CV" description="Curriculum vitae, experience, education, awards, and service.">
+<BaseLayout title="CV" description="Selected experience, training, scholarship, leadership, and recognition for G. Blake Pierpoint.">
 	<PageIntro
 		eyebrow="~/cv"
-		title="Curriculum vitae"
-		description="Appointments, education, service, and selected recognition. Entries are placeholders."
+		title="Selected experience"
+		description="A concise web profile spanning medicine, computational research, engineering, scholarship, and service."
 	/>
 
 	<section class="section shell cv-layout">
 		<aside>
-			<a class="button secondary" href={withBase('cv-placeholder.txt')} download>download sample</a>
-			<p class="muted cv-note">Replace <code>public/cv-placeholder.txt</code> with <code>public/cv.pdf</code>, then update this link.</p>
+			<p class="eyebrow">overview</p>
+			<p class="muted cv-note">This page is intentionally selective. Publications and public code are linked elsewhere on the site.</p>
+			<div class="button-row"><a class="button secondary" href={withBase('research/')}>research</a><a class="button secondary" href={withBase('software/')}>projects</a></div>
 		</aside>
 		<div>
-			<section class="cv-section"><p class="eyebrow">Appointments</p><ol class="list-stack"><li><span class="number">2024—</span><div><h3>Researcher / Faculty Role</h3><p>Institution or organization · Department</p><p class="muted">A one-sentence description of your role and focus.</p></div></li><li><span class="number">2021—24</span><div><h3>Previous Position</h3><p>Institution or organization</p></div></li></ol></section>
-			<section class="cv-section"><p class="eyebrow">Education</p><ol class="list-stack"><li><span class="number">2021</span><div><h3>PhD, Your Field</h3><p>University Name · Dissertation title or area</p></div></li><li><span class="number">2015</span><div><h3>BS / BA, Your Field</h3><p>University Name</p></div></li></ol></section>
-			<section class="cv-section"><p class="eyebrow">Service & recognition</p><ol class="list-stack"><li><span class="number">2026</span><div><h3>Selected Award or Fellowship</h3><p>Granting organization</p></div></li><li><span class="number">Ongoing</span><div><h3>Editorial, Community, or Professional Service</h3><p>Brief description of the contribution.</p></div></li></ol></section>
+			<section class="cv-section">
+				<p class="eyebrow">Research</p>
+				<ol class="list-stack">
+					<li><span class="number">2023—</span><div><h3>Computational neuroscience and epileptogenesis</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Develops and validates compartmental models of dendritic spine morphology, synaptic transfer, and network excitability using Python and high-performance computing.</p></div></li>
+					<li><span class="number">2026—</span><div><h3>Neurologic data science</h3><p>Independent and collaborative research</p><p class="muted">Builds reproducible EEG reanalyses and suppression-aware Bayesian models for questions in traumatic brain injury, post-COVID illness, and epilepsy mortality.</p></div></li>
+					<li><span class="number">2024—</span><div><h3>Clinical research</h3><p>Eastern Virginia Medical School at Old Dominion University</p><p class="muted">Contributes to autoimmune neurology, chronic rhinosinusitis biomarker, and advanced heart-failure outcomes research.</p></div></li>
+				</ol>
+			</section>
+
+			<section class="cv-section">
+				<p class="eyebrow">Technical experience</p>
+				<ol class="list-stack">
+					<li><span class="number">2022—23</span><div><h3>Space Systems Engineer</h3><p>Johns Hopkins University Applied Physics Laboratory</p><p class="muted">Built MATLAB simulations and a kinematic state propagator for satellite-constellation and infrared-sensor systems; tested sensor and image-processing models.</p></div></li>
+					<li><span class="number">2021—22</span><div><h3>Quantum astrochemistry HPC research</h3><p>University of Maryland</p><p class="muted">Optimized Gaussian and SLURM workflows on the Deepthought 2 and Zaratan clusters for reproducible quantum-chemistry calculations.</p></div></li>
+					<li><span class="number">2019</span><div><h3>Pediatric LVAD flow imaging</h3><p>Pennsylvania State University</p><p class="muted">Collected particle-image-velocimetry data for pediatric ventricular-assist-device models and design optimization.</p></div></li>
+				</ol>
+			</section>
+
+			<section class="cv-section">
+				<p class="eyebrow">Education</p>
+				<ol class="list-stack">
+					<li><span class="number">2027</span><div><h3>Doctor of Medicine, anticipated</h3><p>Eastern Virginia Medical School at Old Dominion University</p></div></li>
+					<li><span class="number">2022</span><div><h3>BS, Physics · Departmental Honors</h3><p>University of Maryland, College Park</p></div></li>
+				</ol>
+			</section>
+
+			<section class="cv-section">
+				<p class="eyebrow">Leadership and service</p>
+				<ol class="list-stack">
+					<li><span class="number">2026—</span><div><h3>Founding President, AAN Student Interest Group in Neurology</h3><p>Established an AAN-affiliated student group and coordinates mentorship, research, and specialty-facing programming.</p></div></li>
+					<li><span class="number">2024—</span><div><h3>Emergency Medical Technician</h3><p>Plaza Volunteer Rescue Squad · Virginia Beach</p><p class="muted">Provides basic life support, emergency response, and patient transport in prehospital settings.</p></div></li>
+					<li><span class="number">2023—</span><div><h3>Medical school service</h3><p>Admissions Ambassador and student representative to the Preclinical Education Subcommittee.</p></div></li>
+				</ol>
+			</section>
+
+			<section class="cv-section">
+				<p class="eyebrow">Selected recognition</p>
+				<ol class="list-stack">
+					<li><span class="number">2024</span><div><h3>Kate Ferguson Award</h3><p>Best project addressing health disparities · Brock Virginia Health Sciences at ODU</p></div></li>
+					<li><span class="number">2023</span><div><h3>Captain David Brown Aerospace and Medical Research Scholarship</h3><p>Eastern Virginia Medical School</p></div></li>
+					<li><span class="number">2022</span><div><h3>Valedictorian, Emergency Medical Technician Course</h3><p>George Washington University Medical Faculty Associates</p></div></li>
+				</ol>
+			</section>
 		</div>
 	</section>
 </BaseLayout>
@@ -27,7 +68,7 @@ import { withBase } from '../config';
 <style>
 	.cv-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; }
 	.cv-layout aside { align-self: start; position: sticky; top: 5rem; }
-	.cv-note { margin-top: 1rem; font-size: 0.82rem; }
+	.cv-note { margin-top: 0; font-size: 0.82rem; }
 	.cv-section + .cv-section { margin-top: 2.5rem; }
 	@media (max-width: 44rem) { .cv-layout { grid-template-columns: 1fr; } .cv-layout aside { position: static; } }
 </style>

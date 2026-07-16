@@ -1,47 +1,39 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import { withBase } from '../../config';
+import { siteConfig } from '../../config';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-	.sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+const posts = [
+	{ date: '2024-10-28', title: 'On Purpose and the Ephemeral', description: 'Exploring how our fleeting existence and the rise of AI reshape the meaning of purpose.', topics: ['Philosophy', 'AI', 'Cosmos'], url: 'https://medium.com/illumination/embracing-the-ephemeral-80b2f7014c6d' },
+	{ date: '2023-09-01', title: 'Proton Decay and the Pursuit of Grand Unification', description: 'The physics and existential implications of a decay process that has never been observed.', topics: ['Particle physics', 'Grand unification'], url: 'https://medium.com/@blakepi/proton-decay-and-the-pursuit-of-grand-unification-e75a8e51916' },
+	{ date: '2023-02-25', title: 'A Brief Overview of Lorentz Symmetry and the Structure of Spacetime', description: 'A conceptual tour through invariance, relativity, and the geometry underlying modern physics.', topics: ['Relativity', 'Spacetime'], url: 'https://medium.com/@blakepi/lorentz-symmetry-and-the-structure-of-spacetime-d5eafea3d5fa' },
+	{ date: '2022-10-24', title: 'The Growing Rift in Our Expanding Universe', description: 'Dark energy, competing measurements of cosmic expansion, and the Hubble tension.', topics: ['Cosmology', 'Dark energy'], url: 'https://medium.com/@blakepi/the-dark-energy-divide-in-our-expanding-universe-3b1d0ba4ac8' },
+];
 ---
 
-<BaseLayout title="Blog" description="Technical notes on research, software, and teaching.">
+<BaseLayout title="Writing" description="Essays by G. Blake Pierpoint on physics, medicine, artificial intelligence, and philosophy.">
 	<PageIntro
-		eyebrow="~/blog"
-		title="Blog"
-		description="Technical notes on research, software, and teaching."
+		eyebrow="~/writing"
+		title="Writing"
+		description="Essays on physics, medicine, artificial intelligence, and the questions that sit between them."
 	/>
 
 	<section class="section shell" aria-labelledby="posts-heading">
-		<h2 id="posts-heading" class="visually-hidden">All posts</h2>
+		<div class="section-heading">
+			<div><p class="eyebrow">selected essays</p><h2 id="posts-heading">From Medium</h2></div>
+			<a href={siteConfig.medium}>view full profile ↗</a>
+		</div>
 		<ol class="list-stack">
 			{posts.map((post) => (
 				<li>
+					<div><time class="number" datetime={post.date}>{post.date}</time><p class="meta">Medium</p></div>
 					<div>
-						<time class="number" datetime={post.data.published.toISOString()}>{post.data.published.toISOString().slice(0, 10)}</time>
-					</div>
-					<div>
-						<h3><a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a></h3>
-						<p class="muted">{post.data.description}</p>
-						<ul class="tag-list" aria-label="Topics">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+						<h3><a href={post.url}>{post.title} ↗</a></h3>
+						<p class="muted">{post.description}</p>
+						<ul class="tag-list" aria-label="Topics">{post.topics.map((topic) => <li>{topic}</li>)}</ul>
 					</div>
 				</li>
 			))}
 		</ol>
 	</section>
 </BaseLayout>
-
-<style>
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip: rect(0 0 0 0);
-		white-space: nowrap;
-		clip-path: inset(50%);
-	}
-</style>
