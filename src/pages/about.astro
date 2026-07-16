@@ -1,26 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import { siteConfig } from '../config';
 ---
 
-<BaseLayout title="About" description="Background, work areas, and methods.">
+<BaseLayout title="About" description="About G. Blake Pierpoint: medicine, computational neuroscience, physics, and scientific software.">
 	<PageIntro
 		eyebrow="~/about"
 		title="About"
-		description="Researcher, software developer, and educator working with complex data and reproducible methods."
+		description="A medical student and computational researcher working where neuroscience, physics, and software meet."
 	/>
 
 	<section class="section shell two-column">
-		<div><p class="eyebrow">summary</p><h2>Work profile</h2></div>
+		<div><p class="eyebrow">profile</p><h2>Across scales and disciplines</h2></div>
 		<div class="prose">
-			<p>I develop research analyses, open-source tools, and technical teaching materials. Most projects involve data validation, reproducible workflows, or clear communication of analytical results.</p>
-			<p>This page contains placeholder content. Replace it with your role, affiliations, background, and current work.</p>
-			<h3>Methods</h3>
-			<ul>
-				<li>Document assumptions and decisions.</li>
-				<li>Use reproducible, reviewable workflows.</li>
-				<li>Publish code and teaching resources when possible.</li>
-			</ul>
+			<p>I am an MD candidate at Eastern Virginia Medical School at Old Dominion University with a background in physics, engineering, and computational modeling. My research centers on neurologic disease: from dendritic-spine biophysics and EEG signal analysis to population-level patterns in epilepsy mortality.</p>
+			<p>Before medical school, I studied physics at the University of Maryland and worked in quantum astrochemistry and space-systems engineering. That path left me with a durable interest in models that connect scales—from membrane voltage and brain networks to sensors, satellites, and the structure of the universe.</p>
+			<p>Across projects, I favor explicit assumptions, independent numerical checks, reproducible code, and conclusions calibrated to the evidence. I am especially interested in analyses that expose model limitations rather than hiding them.</p>
+			<h3>Beyond research</h3>
+			<p>I write about physics, medicine, artificial intelligence, and philosophy on <a href={siteConfig.medium}>Medium</a>. I also make concise animated <a href={siteConfig.youtube}>physics videos on YouTube</a>. Other long-running interests include piano, music production, indie game development, and strength training.</p>
+		</div>
+	</section>
+
+	<section class="section shell" aria-labelledby="range-heading">
+		<div class="section-heading"><div><p class="eyebrow">working range</p><h2 id="range-heading">Methods and domains</h2></div></div>
+		<div class="card-grid">
+			<article class="card"><p class="number">01</p><h3>Computational neuroscience</h3><p>Compartmental models, dendritic integration, EEG analysis, and mechanistic questions in epilepsy.</p></article>
+			<article class="card"><p class="number">02</p><h3>Scientific inference</h3><p>Bayesian modeling, uncertainty, validation, sensitivity analysis, and falsification-oriented workflows.</p></article>
+			<article class="card"><p class="number">03</p><h3>Scientific computing</h3><p>Python, MATLAB, high-performance computing, reproducible pipelines, and reviewer-facing research releases.</p></article>
 		</div>
 	</section>
 </BaseLayout>

@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "A minimal personal website for research, software, teaching, and creative work.",
+	"description": "Personal website for medicine, computational neuroscience, physics, scientific software, writing, and video.",
   "engines": {
     "node": ">=22.12.0"
   },

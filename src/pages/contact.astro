@@ -4,24 +4,20 @@ import PageIntro from '../components/PageIntro.astro';
 import { siteConfig } from '../config';
 ---
 
-<BaseLayout title="Contact" description="Ways to get in touch about research, software, teaching, and collaboration.">
+<BaseLayout title="Contact" description="Contact G. Blake Pierpoint about research, scientific software, writing, or collaboration.">
 	<PageIntro
 		eyebrow="~/contact"
 		title="Contact"
-		description="Contact details and profile links."
+		description="Research, scientific software, writing, and collaboration."
 	/>
 
 	<section class="section shell two-column">
-		<div>
-			<p class="eyebrow">channels</p>
-			<h2>Contact details</h2>
-		</div>
+		<div><p class="eyebrow">channels</p><h2>Get in touch</h2></div>
 		<div class="prose">
-			<p>For research, software, teaching, workshop, or media requests, use email.</p>
-			<p><strong>Email</strong><br /><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
-			<p><strong>Elsewhere</strong><br /><a href={siteConfig.github}>GitHub</a> · <a href={siteConfig.linkedin}>LinkedIn</a> · <a href={siteConfig.youtube}>YouTube</a></p>
-			<p><strong>Location</strong><br />{siteConfig.location}</p>
-			<p class="muted">No contact form or analytics are installed.</p>
+			<p>For research questions, reproducibility inquiries, or potential collaborations, the public profiles below provide the best starting points.</p>
+			<p><strong>Research and code</strong><br /><a href={siteConfig.github}>GitHub</a> · <a href={siteConfig.orcid}>ORCID</a></p>
+			<p><strong>Writing and video</strong><br /><a href={siteConfig.medium}>Medium</a> · <a href={siteConfig.youtube}>YouTube</a></p>
+			<p class="muted">No contact form, personal contact details, or analytics are included.</p>
 		</div>
 	</section>
 </BaseLayout>
