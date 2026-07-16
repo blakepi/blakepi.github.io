@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig, withBase } from '../config';
+import { withBase } from '../config';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
 	.sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf())
@@ -12,65 +12,57 @@ const projects = (await getCollection('projects', ({ data }) => data.featured)).
 <BaseLayout>
 	<section class="hero shell">
 		<div class="hero-copy">
-			<p class="eyebrow">Researcher · Educator · Builder</p>
-			<h1>Curious work, made useful.</h1>
-			<p class="lede">
-				I study complex systems, build open tools, and teach what I learn along the way.
-				This is where the threads come together.
-			</p>
+			<p class="eyebrow">profile.md</p>
+			<h1>Blake</h1>
+			<p class="role">Researcher · Software developer · Educator</p>
+			<p class="lede">Research, open-source software, teaching materials, and technical notes.</p>
 			<div class="button-row">
-				<a class="button" href={withBase('research/')}>Explore my work</a>
-				<a class="button secondary" href={withBase('contact/')}>Start a conversation</a>
+				<a class="button" href={withBase('research/')}>research</a>
+				<a class="button secondary" href={withBase('software/')}>repositories</a>
+				<a class="button secondary" href={withBase('contact/')}>contact</a>
 			</div>
 		</div>
-		<aside class="hero-note" aria-label="Current focus">
-			<p class="hero-note-label">Currently</p>
-			<p>Investigating transparent, reproducible ways to turn complex data into clear decisions.</p>
-			<a href={withBase('about/')}>More about my approach →</a>
+		<aside class="hero-note" aria-label="Current status">
+			<p class="panel-title"><span aria-hidden="true">●</span> status</p>
+			<dl>
+				<div><dt>focus</dt><dd>reproducible analysis</dd></div>
+				<div><dt>work</dt><dd>research + software</dd></div>
+				<div><dt>availability</dt><dd>collaborations</dd></div>
+			</dl>
 		</aside>
 	</section>
 
 	<section class="section shell" aria-labelledby="work-heading">
 		<div class="section-heading">
-			<div>
-				<p class="eyebrow">Selected work</p>
-				<h2 id="work-heading">Built to be understood.</h2>
-			</div>
-			<p class="lede">A sample of open projects connecting careful research with practical software.</p>
+			<div><p class="eyebrow">repositories</p><h2 id="work-heading">Featured projects</h2></div>
+			<a href={withBase('software/')}>view all</a>
 		</div>
 		<div class="card-grid">
 			{projects.map((project) => (
 				<article class="card">
-					<ul class="meta"><li>{project.data.status}</li></ul>
-					<h3>{project.data.title}</h3>
+					<p class="meta">{project.data.status}</p>
+					<h3><a href={withBase(`software/${project.id}/`)}>{project.data.title}</a></h3>
 					<p>{project.data.description}</p>
 					<ul class="tag-list" aria-label="Technologies">
 						{project.data.technologies.map((technology) => <li>{technology}</li>)}
 					</ul>
-					<a class="card-link" href={withBase(`software/${project.id}/`)}>View project →</a>
 				</article>
 			))}
 		</div>
 	</section>
 
-	<section class="section shell" aria-labelledby="ideas-heading">
+	<section class="section shell" aria-labelledby="notes-heading">
 		<div class="section-heading">
-			<div>
-				<p class="eyebrow">From the notebook</p>
-				<h2 id="ideas-heading">Ideas in progress.</h2>
-			</div>
-			<a href={withBase('blog/')}>Read every note →</a>
+			<div><p class="eyebrow">blog</p><h2 id="notes-heading">Recent notes</h2></div>
+			<a href={withBase('blog/')}>view all</a>
 		</div>
 		<ol class="list-stack">
-			{posts.map((post, index) => (
+			{posts.map((post) => (
 				<li>
-					<span class="number">0{index + 1}</span>
+					<time class="number" datetime={post.data.published.toISOString()}>
+						{post.data.published.toISOString().slice(0, 10)}
+					</time>
 					<div>
-						<p class="meta">
-							<time datetime={post.data.published.toISOString()}>
-								{post.data.published.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-							</time>
-						</p>
 						<h3><a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a></h3>
 						<p class="muted">{post.data.description}</p>
 					</div>
@@ -78,55 +70,78 @@ const projects = (await getCollection('projects', ({ data }) => data.featured)).
 			))}
 		</ol>
 	</section>
-
-	<section class="section shell">
-		<div class="callout">
-			<p class="eyebrow">Open door</p>
-			<h2>Have a difficult question or a promising idea?</h2>
-			<p>I’m always interested in thoughtful collaborations across research, technology, and education.</p>
-			<a class="button" href={`mailto:${siteConfig.email}`}>Email me</a>
-		</div>
-	</section>
 </BaseLayout>
 
 <style>
 	.hero {
 		display: grid;
-		min-height: min(51rem, calc(100vh - 4.7rem));
-		grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 0.5fr);
-		gap: clamp(2rem, 8vw, 8rem);
-		align-items: end;
-		padding-block: clamp(5rem, 12vw, 9rem) clamp(4rem, 8vw, 7rem);
+		grid-template-columns: minmax(0, 1fr) 22rem;
+		gap: 2rem;
+		align-items: start;
+		padding-block: 3rem;
+		border-bottom: 1px solid var(--border);
 	}
 
 	.hero h1 {
-		margin-bottom: 1.75rem;
+		margin-bottom: 0.35rem;
+	}
+
+	.role {
+		margin-bottom: 1rem;
+		color: var(--text);
+		font-family: var(--mono);
+		font-size: 0.8rem;
 	}
 
 	.hero-note {
-		padding: 1.5rem 0 0 1.5rem;
-		border-top: 1px solid var(--line);
-		border-left: 1px solid var(--line);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--panel);
 	}
 
-	.hero-note-label {
-		margin-bottom: 0.75rem;
-		color: var(--accent);
+	.panel-title {
+		margin: 0;
+		padding: 0.65rem 0.8rem;
+		border-bottom: 1px solid var(--border);
+		color: var(--text-strong);
+		font-family: var(--mono);
 		font-size: 0.75rem;
-		font-weight: 800;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
+		font-weight: 600;
 	}
 
-	.hero-note a {
-		font-size: 0.85rem;
-		font-weight: 750;
+	.panel-title span {
+		margin-right: 0.35rem;
+		color: var(--green);
 	}
 
-	@media (max-width: 44rem) {
-		.hero {
-			min-height: auto;
-			grid-template-columns: 1fr;
-		}
+	.hero-note dl {
+		margin: 0;
+		padding: 0.25rem 0.8rem;
+	}
+
+	.hero-note dl div {
+		display: grid;
+		grid-template-columns: 7rem 1fr;
+		gap: 0.75rem;
+		padding-block: 0.55rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.hero-note dl div:first-child {
+		border-top: 0;
+	}
+
+	.hero-note dt,
+	.hero-note dd {
+		margin: 0;
+		font-family: var(--mono);
+		font-size: 0.72rem;
+	}
+
+	.hero-note dt { color: var(--muted); }
+	.hero-note dd { color: var(--text); }
+
+	@media (max-width: 48rem) {
+		.hero { grid-template-columns: 1fr; }
 	}
 </style>

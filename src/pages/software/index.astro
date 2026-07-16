@@ -9,26 +9,26 @@ const projects = (await getCollection('projects')).sort((a, b) => Number(b.data.
 
 <BaseLayout title="Software & GitHub" description="Open-source tools, experiments, and selected GitHub repositories.">
 	<PageIntro
-		eyebrow="Software & GitHub"
-		title="Small tools for difficult work."
-		description="I build open software that makes research easier to inspect, repeat, and extend. These sample project pages are powered by Markdown."
+		eyebrow="~/software"
+		title="Software"
+		description="Selected repositories and project notes. Project pages are stored as Markdown."
 	/>
 
 	<section class="section shell" aria-labelledby="projects-heading">
 		<div class="section-heading">
-			<div><p class="eyebrow">Selected repositories</p><h2 id="projects-heading">Projects in the open.</h2></div>
-			<p class="lede">Each card links to a dedicated project page. Edit or add Markdown files to update the collection.</p>
+			<div><p class="eyebrow">repositories</p><h2 id="projects-heading">Projects</h2></div>
+			<p class="lede">Edit or add files in <code>src/data/projects/</code>.</p>
 		</div>
 		<div class="card-grid">
 			{projects.map((project) => (
 				<article class="card">
 					<p class="meta">{project.data.status}{project.data.featured && ' · Featured'}</p>
-					<h3>{project.data.title}</h3>
+					<h3><a href={withBase(`software/${project.id}/`)}>{project.data.title}</a></h3>
 					<p>{project.data.description}</p>
 					<ul class="tag-list" aria-label="Technologies">
 						{project.data.technologies.map((technology) => <li>{technology}</li>)}
 					</ul>
-					<a class="card-link" href={withBase(`software/${project.id}/`)}>Project details →</a>
+					<a class="card-link" href={withBase(`software/${project.id}/`)}>README</a>
 				</article>
 			))}
 		</div>

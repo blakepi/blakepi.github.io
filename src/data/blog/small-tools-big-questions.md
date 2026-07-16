@@ -1,24 +1,22 @@
 ---
-title: "Small tools can support big questions"
-description: "Why a focused script or careful interface often creates more value than a sprawling platform."
+title: "When to build a small tool"
+description: "A scope test for research automation and internal software."
 published: 2026-05-02
 tags: [Software, Open source]
 ---
 
-Some research software begins with a platform diagram. Some begins with a researcher repeating the same fragile sequence every Friday afternoon.
+Build a tool when a stable task is repeated often enough to justify maintenance.
 
-The second case is usually where I find the best opportunities.
+## Define the task
 
-## Find the repeated decision
+Write down the input, operation, expected output, and failure conditions. If those are unclear, the workflow is not ready to automate.
 
-Automation is most valuable when it supports a decision people already understand. Start by naming the input, the judgment being made, and the output someone needs next.
+## Limit scope
 
-## Keep the boundary visible
+A small tool should have an explicit boundary. Leave ambiguous decisions to the user and report them clearly.
 
-A focused tool can state what it does—and what it deliberately leaves to a person. That boundary creates trust. It also makes maintenance realistic.
+## Include operating documentation
 
-## Documentation is part of the interface
+Provide a README, one working example, and useful error messages. These are required interface components.
 
-The README, example dataset, and error messages are not accessories. They are the path by which someone decides whether the software belongs in their work.
-
-This placeholder post demonstrates the Markdown workflow for adding articles without editing a page component.
+This sample post demonstrates the Markdown content workflow.

@@ -1,10 +1,9 @@
 export const siteConfig = {
-	name: 'Blake',
-	fullName: 'Blake — Researcher, Educator & Builder',
-	description:
-		'An independent home for research, open-source software, teaching, and ideas in progress.',
+	name: 'blakepi',
+	fullName: 'blakepi / personal site',
+	description: 'Research, software, teaching, publications, and technical notes.',
 	email: 'hello@example.com',
-	location: 'Based in the United States · Working everywhere',
+	location: 'United States',
 	github: 'https://github.com/blakepi',
 	youtube: 'https://www.youtube.com/',
 	linkedin: 'https://www.linkedin.com/',

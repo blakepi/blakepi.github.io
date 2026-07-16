@@ -1,23 +1,21 @@
 ---
 title: "Signal Notebook"
-description: "A compact workspace for transparent signal exploration, annotation, and review."
-status: "Research release"
-technologies: [TypeScript, Astro, Accessible UI]
+description: "Interface for signal review, annotation, and export."
+status: "research release"
+technologies: [TypeScript, Astro, Accessibility]
 repository: "https://github.com/blakepi"
 featured: true
 ---
 
-Signal Notebook is a sample project page for an interactive research tool.
+Placeholder project for a signal review interface.
 
-## Design goals
+## Requirements
 
-- Keep the raw observation close to every derived view.
-- Make filters and transformations easy to inspect.
-- Export review notes in a durable, plain-text format.
-- Remain usable with a keyboard and at narrow viewport widths.
+- Display raw and derived views together.
+- Show active filters and transformations.
+- Export annotations as plain text.
+- Support keyboard navigation and narrow screens.
 
-## Why it matters
+## Documentation
 
-Interfaces shape analytical attention. A tool that makes uncertainty and provenance visible encourages different decisions than one that presents only a polished output.
-
-Add links to a live demo, repository documentation, release notes, and contributor guide when adapting this page.
+Add links to the live demo, repository, release notes, and contributor guide.

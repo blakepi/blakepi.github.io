@@ -27,7 +27,7 @@ const isCurrent = (href: string) =>
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#f5f3ed" />
+		<meta name="theme-color" content="#0d1117" />
 		<link rel="icon" href={withBase('favicon.ico')} sizes="any" />
 		<link rel="canonical" href={canonical} />
 		<meta property="og:type" content="website" />
@@ -42,8 +42,8 @@ const isCurrent = (href: string) =>
 		<header class="site-header">
 			<div class="shell header-inner">
 				<a class="wordmark" href={withBase()} aria-label={`${siteConfig.name} — home`}>
-					<span class="wordmark-mark" aria-hidden="true">B</span>
-					<span>{siteConfig.name}</span>
+					<span class="wordmark-mark" aria-hidden="true"></span>
+					<span>{siteConfig.name}</span><span class="wordmark-path">/ home</span>
 				</a>
 
 				<nav class="desktop-nav" aria-label="Primary navigation">
@@ -62,7 +62,7 @@ const isCurrent = (href: string) =>
 				</nav>
 
 				<details class="mobile-nav">
-					<summary>Menu</summary>
+					<summary>navigation</summary>
 					<nav aria-label="Mobile navigation">
 						<ul>
 							{navigation.map((item) => (
@@ -80,16 +80,13 @@ const isCurrent = (href: string) =>
 
 		<footer class="site-footer">
 			<div class="shell footer-grid">
-				<div>
-					<p class="footer-name">{siteConfig.name}</p>
-					<p class="muted">Research, software, teaching, and ideas in progress.</p>
-				</div>
+				<p class="footer-name">{siteConfig.name} / personal-site</p>
 				<div class="footer-links" aria-label="Social links">
 					<a href={siteConfig.github}>GitHub</a>
 					<a href={siteConfig.youtube}>YouTube</a>
 					<a href={`mailto:${siteConfig.email}`}>Email</a>
 				</div>
-				<p class="footer-meta">© {new Date().getFullYear()} {siteConfig.name}. Built with Astro.</p>
+				<p class="footer-meta">© {new Date().getFullYear()} · Astro · GitHub Pages</p>
 			</div>
 		</footer>
 	</body>

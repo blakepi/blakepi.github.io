@@ -8,21 +8,20 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 	.sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 ---
 
-<BaseLayout title="Blog" description="Notes on research, software, teaching, and work in progress.">
+<BaseLayout title="Blog" description="Technical notes on research, software, and teaching.">
 	<PageIntro
-		eyebrow="Blog"
-		title="Notes from the workbench."
-		description="Short essays, field notes, and explanations about research practice, software, teaching, and whatever I’m learning next."
+		eyebrow="~/blog"
+		title="Blog"
+		description="Technical notes on research, software, and teaching."
 	/>
 
 	<section class="section shell" aria-labelledby="posts-heading">
 		<h2 id="posts-heading" class="visually-hidden">All posts</h2>
 		<ol class="list-stack">
-			{posts.map((post, index) => (
+			{posts.map((post) => (
 				<li>
 					<div>
-						<span class="number">{String(index + 1).padStart(2, '0')}</span>
-						<p class="meta"><time datetime={post.data.published.toISOString()}>{post.data.published.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time></p>
+						<time class="number" datetime={post.data.published.toISOString()}>{post.data.published.toISOString().slice(0, 10)}</time>
 					</div>
 					<div>
 						<h3><a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a></h3>

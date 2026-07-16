@@ -18,12 +18,12 @@ const { Content } = await render(post);
 
 <BaseLayout title={post.data.title} description={post.data.description}>
 	<article class="article-shell">
-		<a class="back-link" href={withBase('blog/')}>← All posts</a>
+		<a class="back-link" href={withBase('blog/')}>../blog</a>
 		<header class="article-header">
-			<p class="eyebrow">Notebook</p>
+			<p class="eyebrow">post.md</p>
 			<h1>{post.data.title}</h1>
 			<p class="lede">{post.data.description}</p>
-			<p class="meta"><time datetime={post.data.published.toISOString()}>{post.data.published.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</time></p>
+			<p class="meta"><time datetime={post.data.published.toISOString()}>{post.data.published.toISOString().slice(0, 10)}</time></p>
 			<ul class="tag-list" aria-label="Topics">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>
 		</header>
 		<div class="article-body prose"><Content /></div>

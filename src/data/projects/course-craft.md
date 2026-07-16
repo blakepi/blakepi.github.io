@@ -1,20 +1,20 @@
 ---
 title: "Course Craft"
-description: "Open templates for building technical workshops around concrete outcomes and reusable artifacts."
-status: "Maintained"
+description: "Versioned templates for technical courses and workshops."
+status: "maintained"
 technologies: [Markdown, Curriculum design, Open education]
 repository: "https://github.com/blakepi"
 featured: true
 ---
 
-Course Craft is a placeholder repository for teaching materials that are designed to be reused, adapted, and improved.
+Placeholder repository for technical teaching materials.
 
-## Included patterns
+## Structure
 
-The sample structure separates learning objectives, instructor notes, participant exercises, and completed examples. Each workshop can stand alone while following the same predictable shape.
+Each module contains learning objectives, instructor notes, participant exercises, and completed examples.
 
-## Reuse by design
+## Metadata
 
-Materials include licensing notes, estimated timing, prerequisite checks, and suggestions for both shorter and longer sessions. The goal is to make adaptation safer than copy-and-paste.
+Modules include prerequisites, duration, licensing, and version information.
 
-Replace this content with real course links, sample lessons, learner outcomes, and your preferred contribution model.
+Replace this page with real course links, sample lessons, and contribution instructions.
