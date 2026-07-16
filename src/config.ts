@@ -5,6 +5,7 @@ export const siteConfig = {
 	github: 'https://github.com/blakepi',
 	youtube: 'https://www.youtube.com/@blakepi-physicsvideos3855',
 	medium: 'https://medium.com/@blakepi',
+	linkedin: 'https://www.linkedin.com/in/gregory-pierpoint-17b872289/',
 	orcid: 'https://orcid.org/0000-0001-8288-8549',
 };
 

@@ -39,34 +39,34 @@ const publications = [
 	<PageIntro
 		eyebrow="~/research"
 		title="Research"
-		description="Mechanistic neuroscience, reproducible signal analysis, and quantitative clinical research."
+		description="Computational neuroscience, EEG analysis, and clinical research."
 	/>
 
 	<section class="section shell" aria-labelledby="themes-heading">
 		<div class="section-heading"><div><p class="eyebrow">areas</p><h2 id="themes-heading">Research areas</h2></div></div>
 		<div class="card-grid">
-			<article class="card"><p class="number">01</p><h3>Dendritic biophysics</h3><p>Compartmental models of spine morphology, dendritic load, voltage transfer, and epilepsy-relevant excitability.</p></article>
-			<article class="card"><p class="number">02</p><h3>EEG reproducibility</h3><p>Leakage-safe, artifact-aware analyses of public EEG datasets with explicit negative controls and replication boundaries.</p></article>
-			<article class="card"><p class="number">03</p><h3>Clinical and population data</h3><p>Neurologic case research and suppression-aware modeling of geographic disparities in epilepsy mortality.</p></article>
+			<article class="card"><p class="number">01</p><h3>Dendritic biophysics</h3><p>Compartmental models of spine morphology, dendritic load, voltage transfer, and neuronal excitability.</p></article>
+			<article class="card"><p class="number">02</p><h3>EEG analysis</h3><p>Analysis of public EEG datasets in traumatic brain injury and post-COVID illness.</p></article>
+			<article class="card"><p class="number">03</p><h3>Clinical and population research</h3><p>Neurology case reports and county-level analysis of epilepsy mortality.</p></article>
 		</div>
 	</section>
 
 	<section class="section shell two-column">
-		<div><p class="eyebrow">current work</p><h2>Selected programs</h2></div>
+		<div><p class="eyebrow">current work</p><h2>Current projects</h2></div>
 		<div class="prose">
 			<h3>Synaptic propagation and neuronal excitability</h3>
-			<p>Python and compartmental-modeling studies test how spine-neck resistance, downstream dendritic load, synaptic kinetics, and morphology shape local voltage amplification and transfer to the soma. The work has produced manuscripts, conference presentations, and an institutional invention disclosure.</p>
+			<p>Python and compartmental models are used to study spine-neck resistance, dendritic load, synaptic kinetics, and voltage transfer to the soma. This work has produced manuscripts, conference presentations, and an institutional invention disclosure.</p>
 			<h3>Open EEG reanalysis</h3>
-			<p>Public OpenNeuro datasets are used to evaluate candidate signals after mild traumatic brain injury and post-COVID illness. The emphasis is on locked analysis decisions, leakage control, artifact sensitivity, and clear separation between exploratory associations and validated biomarkers.</p>
+			<p>Public OpenNeuro datasets are used to evaluate EEG findings after mild traumatic brain injury and post-COVID illness. The analyses include leakage controls, artifact checks, and subject-level cross-validation.</p>
 			<h3>Suppression-aware mortality modeling</h3>
-			<p>A constrained Bayesian model estimates ecological county-level patterns without claiming to reconstruct suppressed CDC WONDER counts. The public release includes production draws, convergence evidence, invariant checks, manuscript materials, and reproducibility artifacts.</p>
+			<p>A constrained Bayesian model is used to analyze county-level CDC WONDER data with suppressed cells. The repository includes code, model outputs, diagnostics, tables, and figures.</p>
 		</div>
 	</section>
 
 	<section class="section shell" aria-labelledby="publications-heading">
 		<div class="section-heading">
 			<div><p class="eyebrow">scholarship</p><h2 id="publications-heading">Selected publications and manuscripts</h2></div>
-			<p class="lede">Status is stated explicitly; manuscripts under review are not presented as published work.</p>
+			<p class="lede">Publication status is listed for each entry.</p>
 		</div>
 		<ol class="list-stack publication-list">
 			{publications.map((publication) => (

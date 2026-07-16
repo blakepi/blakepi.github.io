@@ -1,4 +1,4 @@
-# G. Blake Pierpoint — personal website
+# G. Blake Pierpoint personal website
 
 Personal website for medicine, computational neuroscience, physics, scientific software, writing, and video. Built with [Astro](https://astro.build/) and deployed to GitHub Pages.
 
